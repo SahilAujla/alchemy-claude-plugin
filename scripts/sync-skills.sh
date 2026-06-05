@@ -7,6 +7,10 @@ set -euo pipefail
 SRC_REPO="${ALCHEMY_SKILLS_REPO:-https://github.com/alchemyplatform/skills.git}"
 SRC_REF="${ALCHEMY_SKILLS_REF:-main}"
 
+# Alchemy skills to vendor into the plugin. Partner/ecosystem skills
+# (e.g. skills/ecosystem/*) are intentionally excluded.
+SKILLS=(agentic-gateway alchemy-api alchemy-cli alchemy-mcp)
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$ROOT/plugins/alchemy/skills"
 TMP="$(mktemp -d)"
@@ -18,10 +22,14 @@ git clone --depth 1 --branch "$SRC_REF" "$SRC_REPO" "$TMP/skills" >/dev/null 2>&
 echo "Syncing skills into $DEST ..."
 rm -rf "$DEST"
 mkdir -p "$DEST"
-cp -R "$TMP/skills/skills/." "$DEST/"
-
-# Drop the ecosystem template placeholder so it isn't shipped as a real skill.
-rm -rf "$DEST/ecosystem/TEMPLATE"
+for skill in "${SKILLS[@]}"; do
+  if [ -d "$TMP/skills/skills/$skill" ]; then
+    cp -R "$TMP/skills/skills/$skill" "$DEST/"
+    echo "  + $skill"
+  else
+    echo "  ! missing in source: $skill" >&2
+  fi
+done
 
 echo "Done. Vendored skills:"
 ls -1 "$DEST"

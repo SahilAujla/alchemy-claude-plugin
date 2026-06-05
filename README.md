@@ -28,7 +28,7 @@ connecting, run `/alchemy:setup` to pick which Alchemy app to use.
   `/alchemy:tx`, `/alchemy:portfolio`, `/alchemy:gas`, `/alchemy:solana`,
   `/alchemy:create-app`.
 - **Skills** for using Alchemy in live agent work and in application code
-  (`alchemy-mcp`, `alchemy-api`, `alchemy-cli`, `agentic-gateway`, ecosystem partners).
+  (`alchemy-mcp`, `alchemy-api`, `alchemy-cli`, `agentic-gateway`).
 
 ## Repository layout
 

@@ -29,8 +29,7 @@ Alchemy Dashboard.
 ## Skills
 
 Bundled skills help Claude use Alchemy correctly for both live agent work and
-application code: `alchemy-mcp`, `alchemy-api`, `alchemy-cli`, `agentic-gateway`,
-and ecosystem partner skills.
+application code: `alchemy-mcp`, `alchemy-api`, `alchemy-cli`, and `agentic-gateway`.
 
 ## Privacy Policy
 
